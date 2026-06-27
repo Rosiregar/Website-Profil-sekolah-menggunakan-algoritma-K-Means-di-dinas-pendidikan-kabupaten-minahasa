@@ -1,0 +1,21 @@
+RewriteEngine On
+
+# Ensure the base is the public folder
+RewriteBase /profil-siswa/public/
+
+# If the request is an existing file or directory, serve it directly
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Otherwise, route to index.php with url param
+RewriteRule ^(.*)$ index.php?url=$1 [QSA,L]
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /profil-siswa/public/
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^(.*)$ index.php?url=$1 [QSA,L]
+</IfModule>
+
+

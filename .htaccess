@@ -1,0 +1,11 @@
+RewriteEngine On
+
+# If accessing the project root, internally route to public/
+RewriteRule ^$ public/ [L]
+
+# For any non-existing file/dir under project root, route to public/index.php
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.+)$ public/index.php?url=$1 [QSA,L]
+
+
